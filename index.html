@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>العد التنازلي للتخرج</title>
+<title>باقي وتتخرج مهندس</title>
 <meta name="description" content="عداد تنازلي للتخرج حتى 24 ديسمبر 2026 الساعة 11:00 صباحاً بتوقيت الرياض">
 <style>
   :root{
@@ -35,6 +35,8 @@
   header{text-align:center;margin-bottom:18px}
   h1{margin:0;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800}
   .sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+  .build{margin:8px 0 0;color:var(--accent1);font-size:.85rem;direction:ltr}
+  .build code{background:rgba(255,255,255,.08);padding:2px 8px;border-radius:8px;font-family:Consolas,monospace}
 
   .card{
     background:var(--card);
@@ -170,8 +172,9 @@
 
 <main class="wrap">
   <header>
-    <h1>🎓 العد التنازلي للتخرج</h1>
+    <h1>🎓 باقي وتتخرج مهندس</h1>
     <p class="sub">24 ديسمبر 2026 · 11:00 صباحاً · توقيت الرياض</p>
+    <p class="build">⚙️ build: <code>engineer.graduate()</code> · status: in progress</p>
   </header>
 
   <section class="card hero" aria-label="الوقت المتبقي">
@@ -249,13 +252,13 @@
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const QUOTES = [
-    'كل يوم تقرب فيه خطوة، والتخرج صار قريب. استمر.',
-    'التعب اليوم بيصير ذكرى حلوة بكرة، لا توقف.',
-    'أنت أقوى من أي امتحان، وخطوتك الجاية تستاهل.',
-    'الصبر والمثابرة يصنعون الفرق، وأنت تثبت ذلك كل يوم.',
-    'ركّز على خطوة وحدة، وخلّ النهاية تجي لحالها.',
-    'اللي بدأ الرحلة يكملها، وأنت قدها بإذن الله.',
-    'حلمك على بعد أيام. لا تطفي نورك الحين.'
+    'git commit -m "كل يوم خطوة نحو الهندسة" — والتخرج صار قريب.',
+    'Debug اليوم، Deploy بكرة. استمر يا مهندس.',
+    'كل مشروع يبدأ بسطر كود، وأنت كتبت سنين كاملة.',
+    'الهندسة صبر وتجربة وخطأ، وأنت تطور نفسك كل يوم.',
+    'Refactor للتعب إلى إنجاز: خطوة وحدة في كل مرة.',
+    'مهندس المستقبل يبني من الحين، والتخرج هو الإصدار الرسمي.',
+    'Compile success: 24 ديسمبر 11:00 صباحاً. لا تطفي المحرك الحين.'
   ];
 
   // Countdown: exact time left until 11:00 Riyadh on 24 Dec 2026
@@ -357,7 +360,7 @@
     if (Date.now() >= TARGET) { stopHourly(); return; }
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     try {
-      new Notification('العد التنازلي للتخرج', { body: notifyBody(), tag: 'grad-hourly' });
+      new Notification('باقي وتتخرج مهندس',{ body: notifyBody(), tag: 'grad-hourly' });
     } catch (e) { /* some browsers only allow notifications via service workers */ }
   }
 
